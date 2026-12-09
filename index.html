@@ -3,174 +3,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MoneyWise - All In One Finance App</title>
+<title>MoneyWise ✨ Beautiful Finance App</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:system-ui,sans-serif}
-body{margin:0;background:#f8fafc;padding:14px;color:#0f172a}
-.card{background:white;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.06);border:1px solid #e2e8f0}
-h1{margin:0;font-size:25px} .sub{color:#64748b;font-size:13px;margin:4px 0 0}
-.tabs{display:flex;gap:6px;margin-bottom:12px;position:sticky;top:10px;z-index:10}
-.tab{flex:1;padding:11px;border-radius:10px;border:1px solid #e2e8f0;background:white;font-weight:600;cursor:pointer;font-size:13px}
-.tab.active{background:#0f172a;color:white}
-input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+*{box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{margin:0;background:linear-gradient(180deg,#fdf4ff 0%,#ede9fe 35%,#dbeafe 100%);padding:16px;color:#1e1b4b;min-height:100vh}
+.wrap{max-width:560px;margin:auto}
+.hero{background:linear-gradient(135deg,#7c3aed,#c026d3,#f472b6);color:white;border-radius:28px;padding:22px;text-align:center;box-shadow:0 15px 30px rgba(124,58,237,.3);margin-bottom:14px;position:relative;overflow:hidden}
+.hero::after{content:'✨';position:absolute;right:18px;top:12px;font-size:28px;opacity:.7}
+.hero h1{margin:0;font-size:30px;letter-spacing:-.5px}
+.hero p{margin:6px 0 0;opacity:.9;font-size:13px}
+.pill{display:inline-block;background:rgba(255,255,255,.25);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;margin-top:10px;backdrop-filter:blur(5px)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;background:white;padding:6px;border-radius:20px;box-shadow:0 4px 15px rgba(0,0,0,.06);position:sticky;top:10px;z-index:10}
+.tab{flex:1;padding:11px;border:0;border-radius:14px;background:transparent;font-weight:700;cursor:pointer;font-size:13px;color:#6b7280;transition:.2s}
+.tab.active{background:#1e1b4b;color:white;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.card{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-radius:24px;padding:18px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,.05);border:1px solid rgba(255,255,255,.8)}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1.5px solid #e9d5ff;border-radius:14px;font-size:14px;background:#fdfaff;outline:none;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:#a855f7;box-shadow:0 0 0 3px #f3e8ff}
 textarea{min-height:90px}
-button{width:100%;padding:12px;border:0;border-radius:10px;background:#0f172a;color:white;font-weight:600;cursor:pointer;margin-top:6px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.box{border-radius:12px;padding:12px;text-align:center;background:#f8fafc;border:1px solid #e2e8f0}
-.box span{font-size:11px;color:#64748b;text-transform:uppercase}
-.box b{font-size:19px;display:block;margin-top:3px}
-.bar{background:#e2e8f0;height:10px;border-radius:20px;overflow:hidden;margin:8px 0}
-.fill{height:100%;transition:.5s}
-.list div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:13px}
-.tag{font-size:11px;background:#f1f5f9;padding:2px 7px;border-radius:20px}
-.ex{background:#f1f5f9;padding:9px;border-radius:10px;font-size:13px;margin:5px 0;cursor:pointer}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:#1e1b4b;color:white;font-weight:700;cursor:pointer;margin-top:6px;font-size:15px;box-shadow:0 6px 15px rgba(0,0,0,.15);transition:.2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-pink{background:linear-gradient(90deg,#ec4899,#f97316)}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.stat{border-radius:20px;padding:14px;text-align:center;color:white;box-shadow:0 6px 15px rgba(0,0,0,.1)}
+.stat span{font-size:11px;opacity:.9;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.stat b{font-size:20px;display:block;margin-top:4px}
+.bar{background:#f3e8ff;height:10px;border-radius:20px;overflow:hidden;margin:10px 0}
+.fill{height:100%;transition:.6s;border-radius:20px}
+.list div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f5f3ff;font-size:13px}
+.tag{font-size:11px;background:#f3e8ff;padding:3px 9px;border-radius:20px;color:#7c3aed;font-weight:600}
+.ex{background:#fdfaff;padding:11px;border-radius:14px;font-size:13px;margin:6px 0;cursor:pointer;border:1.5px solid #f3e8ff;transition:.2s}
+.ex:hover{border-color:#c084fc}
 .hidden{display:none}
-.coach{background:#f8fafc;border-left:3px solid #0f172a}
+.insight{background:linear-gradient(135deg,#fef9c3,#fef3c7);border:1px solid #fde68a}
+h3{margin:0 0 8px;font-size:16px}
 </style>
 </head>
 <body>
-<div style="max-width:560px;margin:auto">
-<div class="card"><h1>MoneyWise</h1><p class="sub">All-In-One Finance App • Tracker + Scam Check + Salary Plan • By Jahanvi</p></div>
+<div class="wrap">
+<div class="hero"><h1>MoneyWise ✨</h1><p>Your beautiful money bestie — Track, Protect & Plan</p><span class="pill">💜 Made by Jahanvi</span></div>
 
 <div class="tabs">
-<button class="tab active" onclick="show('p1',this)">Tracker</button>
-<button class="tab" onclick="show('p2',this)">Scam Check</button>
-<button class="tab" onclick="show('p3',this)">Salary</button>
+<button class="tab active" onclick="show('p1',this)">💰 Tracker</button>
+<button class="tab" onclick="show('p2',this)">🛡️ Scam Check</button>
+<button class="tab" onclick="show('p3',this)">💼 Salary</button>
 </div>
 
-<!-- PAGE 1 - OLD + NEW TRACKER -->
 <div id="p1">
-<div class="card grid">
-<div class="box"><span>Income</span><b id="rec">₹0</b></div>
-<div class="box"><span>Expenses</span><b id="sp">₹0</b></div>
-<div class="box"><span>Balance</span><b id="bal">₹0</b></div>
+<div class="grid">
+<div class="stat" style="background:linear-gradient(135deg,#34d399,#10b981)"><span>Income</span><b id="rec">₹0</b></div>
+<div class="stat" style="background:linear-gradient(135deg,#fb7185,#e11d48)"><span>Spent</span><b id="sp">₹0</b></div>
+<div class="stat" style="background:linear-gradient(135deg,#a78bfa,#7c3aed)"><span>Balance</span><b id="bal">₹0</b></div>
 </div>
 
-<div class="card">
-<div style="display:flex;justify-content:space-between"><b>Monthly Budget</b><b>₹5000</b></div>
-<p style="margin:6px 0;color:#64748b;font-size:13px">Spent: <b id="sp2">₹0</b> • Remaining: <b id="rem">₹5000</b></p>
-<div class="bar"><div class="fill" id="fill2" style="background:#0f172a;width:0%"></div></div>
-<p id="budgetMsg" style="margin:0;font-size:13px;font-weight:600"></p>
+<div class="card"><div style="display:flex;justify-content:space-between"><h3>🎯 Monthly Budget</h3><b>₹5000</b></div>
+<p style="margin:0;color:#6b7280;font-size:13px">Spent <b id="sp2">₹0</b> • Remaining <b id="rem">₹5000</b></p>
+<div class="bar"><div class="fill" id="fill2" style="background:linear-gradient(90deg,#a855f7,#ec4899);width:0%"></div></div>
+<p id="budgetMsg" style="margin:0;font-size:13px;font-weight:600"></p></div>
+
+<div class="card"><div style="display:flex;justify-content:space-between"><h3>🛡️ Emergency Fund</h3><b>₹5000</b></div>
+<p style="margin:0;color:#6b7280;font-size:13px">Saved <b id="savedText">₹0</b></p>
+<div class="bar"><div class="fill" id="fill" style="background:linear-gradient(90deg,#38bdf8,#6366f1);width:0%"></div></div>
+<p id="goalMsg" style="margin:0;font-size:13px;font-weight:600"></p></div>
+
+<div class="card"><h3>➕ Add Transaction</h3>
+<select id="type"><option value="in">💸 Income — Paisa Aaya</option><option value="out">🛍️ Expense — Paisa Gaya</option></select>
+<select id="cat"><option>🍔 Food</option><option>🚌 Travel</option><option>🛍️ Shopping</option><option>🧾 Bills & Recharge</option><option>🏦 EMI / Loan</option><option>✨ Other</option></select>
+<input id="desc" placeholder="Kya tha? Ex: Momo / Recharge">
+<input id="amt" type="number" placeholder="Kitne ₹?">
+<button class="btn" onclick="add()">Add Karo 🚀</button></div>
+
+<div class="card insight"><h3>💡 Bestie Says</h3><p id="coach" style="font-size:14px;line-height:1.6;margin:0"></p></div>
+
+<div class="card"><h3>📊 Kaha Gaya Paisa?</h3><div id="cats" style="font-size:14px"></div></div>
+<div class="card"><h3>🧾 Recent Transactions</h3><div class="list" id="list"></div></div>
 </div>
 
-<div class="card">
-<div style="display:flex;justify-content:space-between"><b>Emergency Fund Goal</b><b>₹5000</b></div>
-<p style="margin:6px 0;color:#64748b;font-size:13px">Saved: <b id="savedText">₹0</b></p>
-<div class="bar"><div class="fill" id="fill" style="background:#0284c7;width:0%"></div></div>
-<p id="goalMsg" style="margin:0;font-size:13px;font-weight:600"></p>
-</div>
-
-<div class="card"><h3 style="margin:0 0 6px">Add Transaction</h3>
-<select id="type"><option value="in">Income</option><option value="out">Expense</option></select>
-<select id="cat"><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills & Recharge</option><option>EMI / Loan</option><option>Other</option></select>
-<input id="desc" placeholder="Ex: Salary / Grocery / Electricity Bill">
-<input id="amt" type="number" placeholder="Amount ₹">
-<button onclick="add()">Add Transaction</button></div>
-
-<div class="card coach"><h3 style="margin:0">Financial Insight</h3><p id="coach" style="color:#334155;font-size:14px;line-height:1.6"></p></div>
-
-<div class="card"><h3 style="margin:0 0 6px">Category Breakdown</h3><div id="cats" style="font-size:14px"></div></div>
-
-<div class="card"><h3 style="margin:0 0 6px">Recent Transactions</h3><div class="list" id="list"></div></div>
-</div>
-
-<!-- PAGE 2 - SCAM CHECK -->
 <div id="p2" class="hidden">
-<div class="card"><h3 style="margin:0 0 8px">Paste Suspicious Message</h3>
-<textarea id="msg" placeholder="Ex: Congratulations! You won ₹50000. Send OTP to claim..."></textarea>
-<button onclick="checkScam()">Check Now</button></div>
-<div class="card" id="result" style="display:none"><h3 style="margin:0" id="verdict"></h3><p style="font-size:13px">Risk Score: <b id="score"></b></p><div class="bar"><div class="fill" id="fillScam"></div></div><p id="reasons" style="font-size:14px;line-height:1.6"></p><p id="advice" style="font-size:14px;font-weight:600"></p></div>
-<div class="card"><h3 style="margin:0 0 6px">Try Examples (Click to test)</h3>
-<div class="ex" onclick="fillEx(this)">Congratulations! You have won ₹50,000 lottery. Send your OTP to claim now. http://bit.ly/claim-now</div>
-<div class="ex" onclick="fillEx(this)">Your bank account will be blocked today. Update KYC urgently by clicking this link.</div>
-<div class="ex" onclick="fillEx(this)">Hi, your electricity bill of ₹842 is due on 15 Dec. Pay via official app.</div>
-<div class="ex" onclick="fillEx(this)">Dear customer, your UPI payment of ₹500 to Grocery Store was successful.</div></div>
-<div class="card"><h3 style="margin:0 0 6px">How It Works</h3><p style="font-size:14px;color:#475569;line-height:1.6;margin:0">App checks scam keywords like OTP, Prize, Urgent, Blocked, Lottery, Free Money, Suspicious Links and gives Risk Score. High score = High risk. Never share OTP or click unknown links.</p></div>
+<div class="card"><h3>🕵️ Scam Hai Ya Nahi?</h3>
+<textarea id="msg" placeholder="Message yaha paste karo..."></textarea>
+<button class="btn btn-pink" onclick="checkScam()">Check Karo 🔍</button></div>
+<div class="card" id="result" style="display:none"><h3 id="verdict"></h3><p style="font-size:13px">Risk Score: <b id="score"></b></p><div class="bar"><div class="fill" id="fillScam"></div></div><p id="reasons" style="font-size:14px;line-height:1.6"></p><p id="advice" style="font-size:14px;font-weight:700"></p></div>
+<div class="card"><h3>👇 Try Karke Dekho</h3>
+<div class="ex" onclick="fillEx(this)">🎉 Congratulations! You won ₹50,000 lottery. Send OTP to claim. http://bit.ly/claim-now</div>
+<div class="ex" onclick="fillEx(this)">⚠️ Your account will be blocked today. Update KYC urgently by clicking link.</div>
+<div class="ex" onclick="fillEx(this)">✅ Your UPI payment of ₹500 to Grocery Store was successful.</div></div>
 </div>
 
-<!-- PAGE 3 - SALARY SPLITTER -->
 <div id="p3" class="hidden">
-<div class="card"><h3 style="margin:0 0 8px">Enter Monthly Income</h3>
-<input id="salary" type="number" placeholder="Ex: 10000">
-<button onclick="split()">Split My Salary (50-30-20)</button>
-<p style="font-size:13px;color:#64748b">50% Needs • 30% Wants • 20% Savings</p></div>
+<div class="card"><h3>💼 Salary Splitter</h3>
+<input id="salary" type="number" placeholder="Salary kitni hai? Ex: 10000">
+<button class="btn" onclick="split()">Split Karo ✨</button><p style="font-size:13px;color:#6b7280">50% Needs • 30% Wants • 20% Savings</p></div>
 <div class="card" id="salResult" style="display:none"><div class="grid">
-<div class="box" style="background:#eff6ff"><span>Needs 50%</span><b id="needs">₹0</b></div>
-<div class="box" style="background:#fefce8"><span>Wants 30%</span><b id="wants">₹0</b></div>
-<div class="box" style="background:#f0fdf4"><span>Savings 20%</span><b id="sav">₹0</b></div>
-</div><p id="tip" style="font-size:13px;color:#475569;line-height:1.6"></p>
-<p style="font-size:14px"><b>Needs:</b> Rent, Food, Bills, Travel<br><b>Wants:</b> Shopping, Movies, Eating Out<br><b>Savings:</b> Emergency Fund, Future Goals</p></div>
-<div class="card"><h3 style="margin:0 0 6px">Track Salary Spending</h3>
+<div class="stat" style="background:linear-gradient(135deg,#60a5fa,#2563eb)"><span>Needs 50%</span><b id="needs">₹0</b></div>
+<div class="stat" style="background:linear-gradient(135deg,#fbbf24,#f97316)"><span>Wants 30%</span><b id="wants">₹0</b></div>
+<div class="stat" style="background:linear-gradient(135deg,#34d399,#059669)"><span>Savings 20%</span><b id="sav">₹0</b></div>
+</div><p id="tip" style="font-size:13px;color:#475569;line-height:1.6"></p></div>
+<div class="card"><h3>➕ Salary Kharcha</h3>
 <select id="scat"><option>Needs</option><option>Wants</option><option>Savings</option></select>
-<input id="sdesc" placeholder="Ex: Grocery / Movie / Emergency Fund">
+<input id="sdesc" placeholder="Ex: Grocery / Movie">
 <input id="samt" type="number" placeholder="Amount ₹">
-<button onclick="addSal()">Add Expense</button>
-<p id="spentInfo" style="font-size:13px;font-weight:600"></p>
-<div class="list" id="slist"></div></div>
-<div class="card"><h3 style="margin:0 0 6px">Why 50-30-20?</h3><p style="font-size:14px;color:#475569;line-height:1.6;margin:0">If you spend more than 50% on Needs, try to cut Wants. If you save less than 20%, you will struggle in emergencies. This rule keeps your money balanced every month.</p></div>
+<button class="btn" onclick="addSal()">Add Karo</button>
+<p id="spentInfo" style="font-size:13px;font-weight:700"></p><div class="list" id="slist"></div></div>
 </div>
+
+<p style="text-align:center;color:#8b5cf6;font-size:12px;font-weight:600;margin:10px 0">Made with 💜 by Jahanvi • MoneyWise</p>
 </div>
 
 <script>
 function show(id,btn){ ['p1','p2','p3'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
-// TRACKER - OLD + NEW
 let data=JSON.parse(localStorage.getItem('mw_final')||'[]');
 function render(){
   let r=0,s=0,h='',cats={};
-  data.slice().reverse().forEach(e=>{ if(e.t=='in') r+=e.a; else {s+=e.a; cats[e.c]=(cats[e.c]||0)+e.a;} h+=`<div><span>${e.d} <span class="tag">${e.c}</span></span><b style="color:${e.t=='in'?'#15803d':'#dc2626'}">${e.t=='in'?'+':'-'}₹${e.a}</b></div>`; });
+  data.slice().reverse().forEach(e=>{ if(e.t=='in') r+=e.a; else {s+=e.a; cats[e.c]=(cats[e.c]||0)+e.a;} h+=`<div><span>${e.d} <span class="tag">${e.c}</span></span><b style="color:${e.t=='in'?'#059669':'#e11d48'}">${e.t=='in'?'+':'-'}₹${e.a}</b></div>`; });
   let bal=r-s;
   document.getElementById('rec').innerText='₹'+r; document.getElementById('sp').innerText='₹'+s; document.getElementById('sp2').innerText='₹'+s; document.getElementById('bal').innerText='₹'+bal;
   document.getElementById('rem').innerText='₹'+(5000-s);
-  document.getElementById('list').innerHTML=data.length?h:'<p style="color:#64748b">No transactions yet</p>';
-  let bp=Math.max(0,Math.min(100,Math.round(s/5000*100))); document.getElementById('fill2').style.width=bp+'%';
-  document.getElementById('budgetMsg').innerText=s>5000?'Budget exceeded. Review your expenses.':s>4000?'You have used over 80% of your budget.':'You are within budget.';
-  let gp=Math.max(0,Math.min(100,Math.round(bal/5000*100))); document.getElementById('fill').style.width=gp+'%';
+  document.getElementById('list').innerHTML=data.length?h:'<p style="color:#6b7280">Abhi kuch nahi hai, pehla transaction add karo! 👆</p>';
+  document.getElementById('fill2').style.width=Math.max(0,Math.min(100,s/5000*100))+'%';
+  document.getElementById('budgetMsg').innerText=s>5000?'😱 Budget khatam! Thoda control karo!':s>4000?'⚠️ 80% khatam! Sambhal ke!':'✅ Perfect! Budget me ho!';
+  document.getElementById('fill').style.width=Math.max(0,Math.min(100,bal/5000*100))+'%';
   document.getElementById('savedText').innerText='₹'+Math.max(0,bal);
-  document.getElementById('goalMsg').innerText=bal>=5000?'Emergency fund goal achieved.':bal>=2500?'More than 50% of your emergency fund is ready.':'Build your emergency fund steadily.';
-  document.getElementById('coach').innerText=bal<0?'Your expenses exceed income. Reduce discretionary spending.':s>r*0.8&&r>0?'Your spending ratio is high. Consider cutting non-essential categories.':bal>=2500?'Strong saving discipline. Keep maintaining your emergency fund.':'Aim to save at least 20% of your income every month.';
-  let ch=''; for(let k in cats) ch+=`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9"><span>${k}</span><b>₹${cats[k]}</b></div>`;
-  document.getElementById('cats').innerHTML=ch||'<p style="color:#64748b">No expenses yet</p>';
+  document.getElementById('goalMsg').innerText=bal>=5000?'🎉 Goal Complete! Pro ho tum!':bal>=2500?'🔥 50%+ ho gaya! Bas thoda aur!':'💪 Roz thoda thoda bacha ke rakho!';
+  document.getElementById('coach').innerText=bal<0?'😬 Kharcha income se zyada ho gaya! Shopping band!':s>r*0.8&&r>0?'🤔 Kharcha zyada ho raha hai, Wants kam karo!':bal>=2500?'🌟 Wah! Saving Queen ho tum!': '💡 Har mahine 20% bachane ki try karo!';
+  let ch=''; for(let k in cats) ch+=`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f5f3ff"><span>${k}</span><b>₹${cats[k]}</b></div>`;
+  document.getElementById('cats').innerHTML=ch||'<p style="color:#6b7280">Abhi koi kharcha nahi!</p>';
 }
-function add(){ let t=document.getElementById('type').value,c=document.getElementById('cat').value,d=document.getElementById('desc').value,a=parseInt(document.getElementById('amt').value); if(!d||!a) return alert('Please enter description and amount'); data.push({t,c,d,a}); localStorage.setItem('mw_final',JSON.stringify(data)); document.getElementById('desc').value=''; document.getElementById('amt').value=''; render(); }
+function add(){ let t=document.getElementById('type').value,c=document.getElementById('cat').value,d=document.getElementById('desc').value,a=parseInt(document.getElementById('amt').value); if(!d||!a) return alert('Description aur amount daalo! 😅'); data.push({t,c,d,a}); localStorage.setItem('mw_final',JSON.stringify(data)); document.getElementById('desc').value=''; document.getElementById('amt').value=''; render(); }
 render();
-// SCAM
 function fillEx(el){ document.getElementById('msg').value=el.innerText; checkScam(); }
 function checkScam(){
-  let t=document.getElementById('msg').value.trim().toLowerCase(); if(!t) return alert('Please paste a message first');
+  let t=document.getElementById('msg').value.trim().toLowerCase(); if(!t) return alert('Pehle message paste karo! 😅');
   let score=0,reasons=[];
-  [['otp',35,'Asks for OTP - Banks never ask for OTP'],['prize',30,'Mentions Prize / Lottery'],['won',25,'Says You Won'],['lottery',30,'Mentions Lottery'],['blocked',25,'Threatens Account Blocked'],['urgent',20,'Uses Urgent - Pressure tactic'],['kyc',20,'Asks for KYC via link'],['http',20,'Contains suspicious link'],['bit.ly',25,'Contains short link'],['free',15,'Offers Free Money'],['click',15,'Asks to Click Link'],['password',30,'Asks for Password'],['send money',25,'Asks to Send Money']].forEach(c=>{ if(t.includes(c[0])){ score+=c[1]; reasons.push('• '+c[2]); } });
+  [['otp',35,'OTP mang raha hai - Bank kabhi OTP nahi mangta!'],['prize',30,'Prize / Lottery bol raha hai'],['won',25,'Tum Jeet Gaye bol raha hai'],['lottery',30,'Lottery ka lalach'],['blocked',25,'Account Block ki dhamki'],['urgent',20,'Urgent bolke dara raha hai'],['kyc',20,'KYC link se mang raha hai'],['http',20,'Suspicious link hai'],['bit.ly',25,'Chhota link - Scam wale yahi use karte hai'],['free',15,'Free money ka lalach'],['click',15,'Link pe click karne bol raha hai'],['password',30,'Password mang raha hai']].forEach(c=>{ if(t.includes(c[0])){ score+=c[1]; reasons.push('• '+c[2]); } });
   if(score>100) score=100;
   let box=document.getElementById('result'); box.style.display='block';
   let v=document.getElementById('verdict'), f=document.getElementById('fillScam');
-  if(score>=60){ v.innerHTML='HIGH RISK - Likely SCAM'; v.style.color='#dc2626'; f.style.background='#dc2626'; document.getElementById('advice').innerText='Do NOT click, do NOT share OTP. Delete & Block.'; }
-  else if(score>=30){ v.innerHTML='MEDIUM RISK - Be Careful'; v.style.color='#d97706'; f.style.background='#f59e0b'; document.getElementById('advice').innerText='Do not click urgently. Verify from official app first.'; }
-  else { v.innerHTML='LOW RISK - Looks Safe'; v.style.color='#15803d'; f.style.background='#16a34a'; document.getElementById('advice').innerText='Looks normal, but never share OTP.'; }
+  if(score>=60){ v.innerHTML='🚨 HIGH RISK - Pakka SCAM!'; v.style.color='#dc2626'; f.style.background='#dc2626'; document.getElementById('advice').innerText='Mat click karna! OTP mat dena! Block kar de!'; }
+  else if(score>=30){ v.innerHTML='⚠️ MEDIUM RISK - Dhyaan Se!'; v.style.color='#d97706'; f.style.background='#f59e0b'; document.getElementById('advice').innerText='Official app se pehle check karo!'; }
+  else { v.innerHTML='✅ LOW RISK - Safe Hai!'; v.style.color='#059669'; f.style.background='#10b981'; document.getElementById('advice').innerText='Safe lag raha hai, par OTP kisi ko mat dena!'; }
   document.getElementById('score').innerText=score+'/100'; f.style.width=score+'%';
-  document.getElementById('reasons').innerHTML=reasons.length?reasons.join('<br>'):'No scam keywords found. Message looks normal.';
-  box.scrollIntoView({behavior:'smooth'});
+  document.getElementById('reasons').innerHTML=reasons.length?reasons.join('<br>'):'Koi scam word nahi mila! 😎';
 }
-// SALARY
 let sdata=JSON.parse(localStorage.getItem('sal_final')||'[]'), salary=parseInt(localStorage.getItem('sal_salary')||'0');
 function split(){
-  salary=parseInt(document.getElementById('salary').value||salary||'0'); if(!salary) return alert('Please enter salary');
+  salary=parseInt(document.getElementById('salary').value||salary||'0'); if(!salary) return alert('Salary daalo! 😅');
   localStorage.setItem('sal_salary',salary);
   document.getElementById('salResult').style.display='block';
   document.getElementById('needs').innerText='₹'+Math.round(salary*0.5);
   document.getElementById('wants').innerText='₹'+Math.round(salary*0.3);
   document.getElementById('sav').innerText='₹'+Math.round(salary*0.2);
-  document.getElementById('tip').innerText=`Your salary ₹${salary} is split. Try to keep Needs under ₹${Math.round(salary*0.5)} and save at least ₹${Math.round(salary*0.2)} every month.`;
+  document.getElementById('tip').innerText=`Salary ₹${salary} split ho gayi! Needs ₹${Math.round(salary*0.5)}, Wants ₹${Math.round(salary*0.3)}, Savings ₹${Math.round(salary*0.2)}!`;
   renderSal();
 }
 function addSal(){
-  if(!salary) salary=parseInt(localStorage.getItem('sal_salary')||'0'); if(!salary) return alert('Pehle salary daalo');
-  let c=document.getElementById('scat').value,d=document.getElementById('sdesc').value,a=parseInt(document.getElementById('samt').value||'0'); if(!d||!a) return alert('Description aur Amount daalo');
+  if(!salary) salary=parseInt(localStorage.getItem('sal_salary')||'0'); if(!salary) return alert('Pehle salary daalo!');
+  let c=document.getElementById('scat').value,d=document.getElementById('sdesc').value,a=parseInt(document.getElementById('samt').value||'0'); if(!d||!a) return alert('Description aur Amount daalo!');
   sdata.push({c,d,a}); localStorage.setItem('sal_final',JSON.stringify(sdata)); document.getElementById('sdesc').value=''; document.getElementById('samt').value=''; renderSal();
 }
 function renderSal(){
   let h='',sums={Needs:0,Wants:0,Savings:0};
   sdata.slice().reverse().forEach(e=>{ sums[e.c]+=e.a; h+=`<div><span>${e.d} • ${e.c}</span><b>₹${e.a}</b></div>`; });
-  document.getElementById('slist').innerHTML=sdata.length?h:'<p style="color:#64748b">No expenses yet</p>';
-  if(salary) document.getElementById('spentInfo').innerText=`Spent — Needs: ₹${sums.Needs} / Wants: ₹${sums.Wants} / Savings: ₹${sums.Savings}`;
+  document.getElementById('slist').innerHTML=sdata.length?h:'<p style="color:#6b7280">Abhi koi kharcha nahi!</p>';
+  if(salary) document.getElementById('spentInfo').innerText=`Kharcha — Needs: ₹${sums.Needs} / Wants: ₹${sums.Wants} / Savings: ₹${sums.Savings}`;
 }
 if(salary){ document.getElementById('salary').value=salary; split(); }
 renderSal();
