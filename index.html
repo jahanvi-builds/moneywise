@@ -1,83 +1,118 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MoneyWise - Smart Pocket Money Tracker</title>
-<style>*{box-sizing:border-box;font-family:system-ui,Arial}body{margin:0;background:#FFF7ED;color:#1F2937}
-header{background:#111827;color:#fff;padding:18px 16px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.8;font-size:13px}
-.wrap{max-width:900px;margin:auto;padding:14px}.card{background:#fff;border:1px solid #FDBA74;border-radius:14px;padding:14px;margin-bottom:12px}
-h2{margin:0 0 10px;font-size:17px}h3{margin:12px 0 6px;font-size:15px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
-.stat{background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:12px}.stat small{color:#6B7280}.stat b{font-size:22px;display:block;margin-top:4px}
-label{font-size:12px;color:#6B7280;display:block;margin:8px 0 4px}input,select{width:100%;padding:10px;border:1px solid #D1D5DB;border-radius:10px;font-size:14px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.row{grid-template-columns:1fr}}
-button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}.btn{background:#111827;color:#fff;width:100%;margin-top:12px}.btn2{background:#F97316;color:#fff}.ghost{background:#F3F4F6}
-.bar{height:12px;background:#F3F4F6;border-radius:99px;overflow:hidden}.fill{height:100%;background:#22C55E}
-.entry{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #F3F4F6;padding:10px 0}.in{color:#16A34A;font-weight:800}.out{color:#DC2626;font-weight:800}
-.alert{background:#FEF3C7;border:1px solid #F59E0B;border-radius:10px;padding:10px;margin-top:8px;font-size:13px}
-.coach{background:#EFF6FF;border:1px solid #93C5FD;border-radius:12px;padding:12px;margin-top:10px}
-.badge{display:inline-block;background:#FEF08A;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;margin:3px}
-.chartRow{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.chartRow span:first-child{width:110px}.cbar{flex:1;height:16px;background:#F3F4F6;border-radius:99px;overflow:hidden}.cbar i{display:block;height:100%;background:#F97316}
-.muted{color:#6B7280;font-size:12px}.err{color:#DC2626;font-size:13px}
-</style></head>
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoneyWise - All In One Finance App</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:#f8fafc;padding:14px;color:#0f172a}
+.card{background:white;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.06);border:1px solid #e2e8f0}
+h1{margin:0;font-size:25px} .sub{color:#64748b;font-size:13px;margin:4px 0 0}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{flex:1;padding:11px;border-radius:10px;border:1px solid #e2e8f0;background:white;font-weight:600;cursor:pointer;font-size:13px}
+.tab.active{background:#0f172a;color:white}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+textarea{min-height:90px}
+button{width:100%;padding:12px;border:0;border-radius:10px;background:#0f172a;color:white;font-weight:600;cursor:pointer;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.box{border-radius:12px;padding:12px;text-align:center;background:#f8fafc;border:1px solid #e2e8f0}
+.box span{font-size:11px;color:#64748b;text-transform:uppercase}
+.box b{font-size:19px;display:block;margin-top:3px}
+.bar{background:#e2e8f0;height:10px;border-radius:20px;overflow:hidden;margin:8px 0}
+.fill{height:100%;transition:.5s}
+.list div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:13px}
+.tag{font-size:11px;background:#f1f5f9;padding:2px 7px;border-radius:20px}
+.ex{background:#f1f5f9;padding:9px;border-radius:10px;font-size:13px;margin:5px 0;cursor:pointer}
+.hidden{display:none}
+</style>
+</head>
 <body>
-<header><h1>MoneyWise - Smart Pocket Money Tracker</h1><p>Track, Save and Learn - No Login - Your data stays in your browser</p></header>
-<div class="wrap">
-<div class="card"><h2>Dashboard</h2><div class="grid">
-<div class="stat"><small>Total Received</small><b id="tIn">Rs 0</b></div>
-<div class="stat"><small>Total Spent</small><b id="tOut">Rs 0</b></div>
-<div class="stat"><small>Current Balance</small><b id="bal">Rs 0</b></div></div>
-<h3>My Smart Streak</h3><p id="streakText">No data yet</p><div id="badges"></div>
-<h3>Spending by Category</h3><div id="chart"></div>
-<h3>Savings Goal</h3><p id="goalText" class="muted">No goal set yet</p><div class="bar"><div class="fill" id="goalFill" style="width:0%"></div></div><p id="goalPct" class="muted">0% reached</p>
-<div id="alerts"></div>
-<div class="coach"><b>AI Money Coach says:</b><p id="coachText" style="margin:6px 0 0">Add an entry to get your first smart tip.</p></div>
-<div class="coach" style="background:#F0FDF4;border-color:#86EFAC"><b>Weekly Report Card</b><p id="reportText" style="margin:6px 0 0">Add entries to generate your report.</p></div></div>
-<div class="card"><h2>Set Savings Goal</h2><div class="row"><div><label>Goal Name</label><input id="gName" placeholder="Headphones"></div><div><label>Target Amount Rs</label><input id="gAmt" type="number" min="1" placeholder="2000"></div></div>
-<div class="row"><div><label>Target Date</label><input id="gDate" type="date"></div><div><label>&nbsp;</label><button class="btn2" onclick="saveGoal()">Save Goal</button></div></div></div>
-<div class="card"><h2>Add Money Entry</h2><small class="err" id="err"></small>
-<div class="row"><div><label>Date</label><input id="fDate" type="date"></div><div><label>Type</label><select id="fType"><option value="in">Money In (+)</option><option value="out">Money Out (-)</option></select></div></div>
-<div class="row"><div><label>Category</label><select id="fCat"><option>Food</option><option>Travel</option><option>Books</option><option>Entertainment</option><option>Snacks</option><option>Other</option></select></div><div><label>Amount Rs</label><input id="fAmt" type="number" min="1" placeholder="100"></div></div>
-<label>Note</label><input id="fNote" placeholder="e.g. Samosa, Auto fare"><input type="hidden" id="editId">
-<button class="btn" id="addBtn" onclick="saveEntry()">Add Entry</button></div>
-<div class="card"><h2>History and Filter</h2>
-<div class="row"><div><label>Search</label><input id="q" oninput="render()" placeholder="Search note or category"></div><div><label>Category</label><select id="fCat2" onchange="render()"><option value="">All Categories</option><option>Food</option><option>Travel</option><option>Books</option><option>Entertainment</option><option>Snacks</option><option>Other</option></select></div></div>
-<div class="row"><div><label>From Date</label><input id="from" type="date" onchange="render()"></div><div><label>To Date</label><input id="to" type="date" onchange="render()"></div></div>
-<div id="list"></div><br><button class="ghost" onclick="loadSample()">Load Sample Data for Demo</button></div>
-<p class="muted">IAIB - Demo data only - Built with HTML, CSS, JS and LocalStorage - Extra features: AI Coach, Streak, Badges, Prediction, Report Card</p></div>
+<div style="max-width:560px;margin:auto">
+<div class="card"><h1>MoneyWise</h1><p class="sub">All-In-One Finance App • Budget + Scam Check + Salary Plan • By Jahanvi</p></div>
+<div class="tabs">
+<button class="tab active" onclick="show('p1',this)">Tracker</button>
+<button class="tab" onclick="show('p2',this)">Scam Check</button>
+<button class="tab" onclick="show('p3',this)">Salary</button>
+</div>
+<div id="p1">
+<div class="card grid">
+<div class="box"><span>Income</span><b id="rec">₹0</b></div>
+<div class="box"><span>Expenses</span><b id="sp">₹0</b></div>
+<div class="box"><span>Balance</span><b id="bal">₹0</b></div>
+</div>
+<div class="card"><div style="display:flex;justify-content:space-between"><b>Monthly Budget ₹5000</b><b id="rem">₹5000 left</b></div><div class="bar"><div class="fill" id="fill2" style="background:#0f172a;width:0%"></div></div><p id="budgetMsg" style="margin:0;font-size:13px;font-weight:600"></p></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><b>Emergency Fund Goal ₹5000</b><b id="savedText">₹0</b></div><div class="bar"><div class="fill" id="fill" style="background:#0284c7;width:0%"></div></div><p id="goalMsg" style="margin:0;font-size:13px;font-weight:600"></p></div>
+<div class="card"><h3 style="margin:0 0 6px">Add Transaction</h3>
+<select id="type"><option value="in">Income</option><option value="out">Expense</option></select>
+<select id="cat"><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills & Recharge</option><option>EMI / Loan</option><option>Other</option></select>
+<input id="desc" placeholder="Ex: Salary / Grocery / Bill">
+<input id="amt" type="number" placeholder="Amount ₹">
+<button onclick="add()">Add Transaction</button></div>
+<div class="card"><h3 style="margin:0 0 6px">Recent Transactions</h3><div class="list" id="list"></div></div>
+</div>
+<div id="p2" class="hidden">
+<div class="card"><h3 style="margin:0 0 8px">Paste Suspicious Message</h3>
+<textarea id="msg" placeholder="Ex: Congratulations! You won ₹50000. Send OTP to claim..."></textarea>
+<button onclick="checkScam()">Check Now</button></div>
+<div class="card" id="result" style="display:none"><h3 style="margin:0" id="verdict"></h3><p style="font-size:13px">Risk Score: <b id="score"></b></p><div class="bar"><div class="fill" id="fillScam"></div></div><p id="reasons" style="font-size:14px;line-height:1.6"></p><p id="advice" style="font-size:14px;font-weight:600"></p></div>
+<div class="card"><h3 style="margin:0 0 6px">Try Examples</h3>
+<div class="ex" onclick="fillEx(this)">Congratulations! You have won ₹50,000 lottery. Send your OTP to claim now. http://bit.ly/claim-now</div>
+<div class="ex" onclick="fillEx(this)">Your bank account will be blocked today. Update KYC urgently by clicking this link.</div>
+<div class="ex" onclick="fillEx(this)">Dear customer, your UPI payment of ₹500 to Grocery Store was successful.</div></div>
+</div>
+<div id="p3" class="hidden">
+<div class="card"><h3 style="margin:0 0 8px">Enter Monthly Income</h3>
+<input id="salary" type="number" placeholder="Ex: 10000">
+<button onclick="split()">Split My Salary (50-30-20)</button></div>
+<div class="card" id="salResult" style="display:none"><div class="grid">
+<div class="box" style="background:#eff6ff"><span>Needs 50%</span><b id="needs">₹0</b></div>
+<div class="box" style="background:#fefce8"><span>Wants 30%</span><b id="wants">₹0</b></div>
+<div class="box" style="background:#f0fdf4"><span>Savings 20%</span><b id="sav">₹0</b></div>
+</div><p id="tip" style="font-size:13px;color:#475569;line-height:1.6"></p></div>
+<div class="card"><h3 style="margin:0 0 6px">Why 50-30-20?</h3><p style="font-size:14px;color:#475569;line-height:1.6;margin:0">50% Needs (Khana, Bill, Rent) • 30% Wants (Shopping, Ghumna) • 20% Savings (Emergency Fund).</p></div>
+</div>
+</div>
 <script>
-let entries=JSON.parse(localStorage.getItem('mw2_entries')||'[]');
-let goal=JSON.parse(localStorage.getItem('mw2_goal')||'null');
-document.getElementById('fDate').value=new Date().toISOString().slice(0,10);
-function save(){localStorage.setItem('mw2_entries',JSON.stringify(entries));localStorage.setItem('mw2_goal',JSON.stringify(goal));}
-function saveGoal(){let amt=Number(document.getElementById('gAmt').value),date=document.getElementById('gDate').value,name=document.getElementById('gName').value||'Savings Goal';
-if(!amt||amt<=0||!date){alert('Please enter a valid amount and date');return;} goal={name,amt,date};save();render();alert('Goal saved successfully!');}
-function saveEntry(){let date=document.getElementById('fDate').value,type=document.getElementById('fType').value,cat=document.getElementById('fCat').value,amt=Number(document.getElementById('fAmt').value),note=document.getElementById('fNote').value.trim(),err=document.getElementById('err');err.textContent='';
-if(!date){err.textContent='Please select a date';return;} if(new Date(date)>new Date(new Date().toDateString())){err.textContent='Future date is not allowed';return;} if(!amt||amt<=0){err.textContent='Amount must be greater than 0';return;}
-let id=document.getElementById('editId').value; if(id){let e=entries.find(x=>x.id==id);Object.assign(e,{date,type,cat,amt,note});} else entries.unshift({id:Date.now(),date,type,cat,amt,note});
-save();document.getElementById('editId').value='';document.getElementById('fAmt').value='';document.getElementById('fNote').value='';document.getElementById('addBtn').textContent='Add Entry';render();}
-function editEntry(id){let e=entries.find(x=>x.id==id);document.getElementById('editId').value=e.id;document.getElementById('fDate').value=e.date;document.getElementById('fType').value=e.type;document.getElementById('fCat').value=e.cat;document.getElementById('fAmt').value=e.amt;document.getElementById('fNote').value=e.note||'';document.getElementById('addBtn').textContent='Update Entry';window.scrollTo({top:0,behavior:'smooth'});}
-function delEntry(id){if(confirm('Delete this entry?')){entries=entries.filter(x=>x.id!=id);save();render();}}
-function loadSample(){entries=[{id:1,date:'2026-12-01',type:'in',cat:'Other',amt:1000,note:'Pocket money'},{id:2,date:'2026-12-02',type:'out',cat:'Snacks',amt:120,note:'Samosa'},{id:3,date:'2026-12-03',type:'out',cat:'Books',amt:250,note:'Notebook'},{id:4,date:'2026-12-04',type:'out',cat:'Snacks',amt:180,note:'Canteen'},{id:5,date:'2026-12-05',type:'out',cat:'Travel',amt:100,note:'Auto fare'}];goal={name:'Headphones',amt:2000,date:'2027-01-31'};save();render();}
+function show(id,btn){ ['p1','p2','p3'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+let data=JSON.parse(localStorage.getItem('mw_final')||'[]');
 function render(){
-let q=(document.getElementById('q').value||'').toLowerCase(),fc=document.getElementById('fCat2').value,from=document.getElementById('from').value,to=document.getElementById('to').value;
-let tin=0,tout=0,byCat={}; entries.forEach(e=>{if(e.type=='in')tin+=e.amt;else{tout+=e.amt;byCat[e.cat]=(byCat[e.cat]||0)+e.amt;}}); let bal=tin-tout;
-document.getElementById('tIn').textContent='Rs '+tin;document.getElementById('tOut').textContent='Rs '+tout;document.getElementById('bal').textContent='Rs '+bal;
-let max=Math.max(...Object.values(byCat),1); document.getElementById('chart').innerHTML=Object.keys(byCat).length?Object.entries(byCat).map(([k,v])=>`<div class="chartRow"><span>${k}</span><div class="cbar"><i style="width:${Math.round(v/max*100)}%"></i></div><b>Rs ${v}</b></div>`).join(''):'<p class="muted">No spending yet</p>';
-let outDates=new Set(entries.filter(e=>e.type=='out').map(e=>e.date)); let streak=0; let d=new Date(); for(let i=0;i<30;i++){let s=d.toISOString().slice(0,10); if(!outDates.has(s)) streak++; else break; d.setDate(d.getDate()-1);}
-document.getElementById('streakText').textContent=`${streak} day(s) No-Spend Streak - Keep it going!`;
-let badges=''; if(streak>=3) badges+='<span class="badge">Saver - 3 Days</span>'; if(streak>=7) badges+='<span class="badge">Money Master - 7 Days</span>'; if(bal>=1000) badges+='<span class="badge">Super Saver Rs 1000+</span>'; document.getElementById('badges').innerHTML=badges||'<span class="muted">No badge yet - Try 3 days with no spending!</span>';
-if(goal){let pct=Math.min(100,Math.round(bal/goal.amt*100)); document.getElementById('goalText').textContent=`${goal.name} - Target Rs ${goal.amt} by ${goal.date} - Current Balance Rs ${bal}`; document.getElementById('goalFill').style.width=pct+'%'; document.getElementById('goalPct').textContent=pct+'% reached';}
-let alerts=[]; if(goal){let daysLeft=Math.ceil((new Date(goal.date)-new Date(new Date().toDateString()))/(1000*60*60*24)); let rem=goal.amt-bal; if(rem>0&&daysLeft>0) alerts.push(`Save Rs ${Math.ceil(rem/daysLeft)} a day to reach your goal in ${daysLeft} days.`); else if(rem<=0) alerts.push(`Goal reached! Great job!`); else alerts.push(`Goal date has passed, you are Rs ${rem} away.`); if(rem>0&&daysLeft>0) alerts.push(`Prediction: At this speed, you will save approx Rs ${Math.max(0,bal+daysLeft*15)} by ${goal.date}. Spend a little less to reach your goal.`);}
-if(tout>0){let top=Object.entries(byCat).sort((a,b)=>b[1]-a[1])[0]; alerts.push(`${top[0]} is ${Math.round(top[1]/tout*100)}% of your total spending (Rs ${top[1]} out of Rs ${tout}).`);}
-document.getElementById('alerts').innerHTML=alerts.map(a=>`<div class="alert">${a}</div>`).join('');
-let coach='Good start! Add more entries to get smart tips.';
-if(tout>0){let top=Object.entries(byCat).sort((a,b)=>b[1]-a[1])[0];
-if(top[0]=='Snacks') coach=`You spent Rs ${top[1]} on Snacks, which is your highest category. Try carrying tiffin from home, you can save around Rs ${Math.round(top[1]*0.5)} per week.`;
-else if(top[1]/tout>0.5) coach=`You are spending ${Math.round(top[1]/tout*100)}% on ${top[0]} alone. Try to reduce it by 20% this week.`;
-else coach=`Your balance looks healthy! Your highest category is ${top[0]}, but it is under control. If you continue like this, you will reach your goal early.`;}
-document.getElementById('coachText').textContent=coach;
-let grade= tout==0?'A+': (tout/tin<0.4?'A': tout/tin<0.7?'B':'C'); let report=`Grade: ${grade} - Received Rs ${tin}, Spent Rs ${tout}, Saved Rs ${bal}. ${grade=='A'||grade=='A+'?'You are in the Top 10% of savers!':grade=='B'?'You are doing well, just control your snack spending a little.':'You spent a little more this week. Set a target to spend Rs 200 less next week.'} Next Week Target: Spend less than Rs ${Math.max(0,Math.round(tout*0.8))}.`;
-document.getElementById('reportText').textContent=report;
-let list=entries.filter(e=>{if(fc&&e.cat!=fc)return false; if(from&&e.date<from)return false; if(to&&e.date>to)return false; if(q&&!(e.note||'').toLowerCase().includes(q)&&!e.cat.toLowerCase().includes(q))return false; return true;}).sort((a,b)=>b.date.localeCompare(a.date));
-document.getElementById('list').innerHTML=list.length?list.map(e=>`<div class="entry"><div><b>${e.cat}</b> - ${e.date}<br><span class="muted">${e.note||''}</span></div><div style="text-align:right"><div class="${e.type=='in'?'in':'out'}">${e.type=='in'?'+':'-'}Rs ${e.amt}</div><button class="ghost" onclick="editEntry(${e.id})">Edit</button> <button class="ghost" onclick="delEntry(${e.id})">Delete</button></div></div>`).join(''):'<p class="muted">No entries found</p>';}
+  let r=0,s=0,h='';
+  data.slice().reverse().forEach(e=>{ if(e.t=='in') r+=e.a; else s+=e.a; h+=`<div><span>${e.d} <span class="tag">${e.c}</span></span><b style="color:${e.t=='in'?'#15803d':'#dc2626'}">${e.t=='in'?'+':'-'}₹${e.a}</b></div>`; });
+  let bal=r-s;
+  document.getElementById('rec').innerText='₹'+r; document.getElementById('sp').innerText='₹'+s; document.getElementById('bal').innerText='₹'+bal;
+  document.getElementById('rem').innerText='₹'+(5000-s)+' left';
+  document.getElementById('list').innerHTML=data.length?h:'<p style="color:#64748b">No transactions yet</p>';
+  document.getElementById('fill2').style.width=Math.max(0,Math.min(100,s/5000*100))+'%';
+  document.getElementById('budgetMsg').innerText=s>5000?'Budget exceeded!':'You are within budget.';
+  document.getElementById('fill').style.width=Math.max(0,Math.min(100,bal/5000*100))+'%';
+  document.getElementById('savedText').innerText='₹'+Math.max(0,bal);
+  document.getElementById('goalMsg').innerText=bal>=5000?'Goal achieved!':'Keep saving for emergency.';
+}
+function add(){ let t=document.getElementById('type').value,c=document.getElementById('cat').value,d=document.getElementById('desc').value,a=parseInt(document.getElementById('amt').value); if(!d||!a) return alert('Description aur Amount daalo'); data.push({t,c,d,a}); localStorage.setItem('mw_final',JSON.stringify(data)); document.getElementById('desc').value=''; document.getElementById('amt').value=''; render(); }
 render();
-</script></body></html>
+function fillEx(el){ document.getElementById('msg').value=el.innerText; checkScam(); }
+function checkScam(){
+  let t=document.getElementById('msg').value.trim().toLowerCase(); if(!t) return alert('Message paste karo');
+  let score=0,reasons=[];
+  [['otp',35,'Asks for OTP - Banks never ask for OTP'],['prize',30,'Mentions Prize / Lottery'],['won',25,'Says You Won'],['lottery',30,'Mentions Lottery'],['blocked',25,'Threatens Account Blocked'],['urgent',20,'Uses Urgent - Pressure tactic'],['kyc',20,'Asks for KYC via link'],['http',20,'Contains suspicious link'],['bit.ly',25,'Contains short link'],['free',15,'Offers Free Money'],['click',15,'Asks to Click Link'],['password',30,'Asks for Password']].forEach(c=>{ if(t.includes(c[0])){ score+=c[1]; reasons.push('• '+c[2]); } });
+  if(score>100) score=100;
+  let box=document.getElementById('result'); box.style.display='block';
+  let v=document.getElementById('verdict'), f=document.getElementById('fillScam');
+  if(score>=60){ v.innerHTML='HIGH RISK - Likely SCAM'; v.style.color='#dc2626'; f.style.background='#dc2626'; document.getElementById('advice').innerText='Do NOT click, do NOT share OTP. Delete & Block.'; }
+  else if(score>=30){ v.innerHTML='MEDIUM RISK - Be Careful'; v.style.color='#d97706'; f.style.background='#f59e0b'; document.getElementById('advice').innerText='Verify from official app first.'; }
+  else { v.innerHTML='LOW RISK - Looks Safe'; v.style.color='#15803d'; f.style.background='#16a34a'; document.getElementById('advice').innerText='Looks normal, but never share OTP.'; }
+  document.getElementById('score').innerText=score+'/100'; f.style.width=score+'%';
+  document.getElementById('reasons').innerHTML=reasons.length?reasons.join('<br>'):'No scam keywords found.';
+}
+function split(){
+  let sal=parseInt(document.getElementById('salary').value||'0'); if(!sal) return alert('Salary daalo');
+  document.getElementById('salResult').style.display='block';
+  document.getElementById('needs').innerText='₹'+Math.round(sal*0.5);
+  document.getElementById('wants').innerText='₹'+Math.round(sal*0.3);
+  document.getElementById('sav').innerText='₹'+Math.round(sal*0.2);
+  document.getElementById('tip').innerText=`Salary ₹${sal} split ho gayi. Needs ke liye ₹${Math.round(sal*0.5)}, Wants ke liye ₹${Math.round(sal*0.3)} aur Savings ke liye ₹${Math.round(sal*0.2)} rakho.`;
+}
+</script>
+</body>
+</html>
