@@ -1,52 +1,54 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MoneyWise ✨</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<title>MoneyWise — Smart. Safe. Beautiful.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@1,600;1,700;1,800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:'Poppins',sans-serif}
-body{margin:0;background:linear-gradient(180deg,#fdf4ff,#ede9fe 40%,#dbeafe);padding:16px;color:#1e1b4b;min-height:100vh}
+*{box-sizing:border-box;font-family:'Inter',sans-serif}
+body{margin:0;background:#faf7f2;padding:14px;color:#1c1917;min-height:100vh}
 .wrap{max-width:560px;margin:auto}
-.hero{background:linear-gradient(135deg,#7c3aed,#c026d3,#f472b6);color:white;border-radius:30px;padding:26px 20px;text-align:center;box-shadow:0 18px 35px rgba(124,58,237,.35);margin-bottom:14px}
-.hero h1{margin:0;font-family:'Playfair Display',serif;font-style:italic;font-size:36px}
-.hero p{margin:8px 0 0;font-weight:300;font-size:13px;letter-spacing:.8px}
-.hero .aesthetic{font-family:'Playfair Display',serif;font-style:italic;font-size:16px;margin-top:6px}
-.pill{display:inline-block;background:rgba(255,255,255,.25);padding:6px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;margin-top:12px}
-.tabs{display:flex;gap:6px;margin-bottom:14px;background:white;padding:6px;border-radius:20px;box-shadow:0 4px 15px rgba(0,0,0,.06);position:sticky;top:10px;z-index:10}
-.tab{flex:1;padding:10px 4px;border:0;border-radius:14px;background:transparent;font-weight:700;cursor:pointer;font-size:12px;color:#6b7280}
-.tab.active{background:#1e1b4b;color:white}
-.card{background:rgba(255,255,255,.92);border-radius:26px;padding:18px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
-h3{margin:0 0 8px;font-size:17px;font-weight:800}
-.aesthetic-text{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:18px;color:#7c3aed}
-.light-text{font-weight:300;font-size:13px;color:#6b7280}
-.bold-text{font-weight:800;font-size:14px;color:#1e1b4b}
-input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1.5px solid #e9d5ff;border-radius:14px;font-size:14px;background:#fdfaff;outline:none}
+.hero{background:#1c1917;color:white;border-radius:28px;padding:28px 20px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.25);margin-bottom:14px}
+.hero h1{margin:0;font-family:'Playfair Display',serif;font-style:italic;font-size:42px;line-height:1}
+.hero .aesthetic{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:#eab308;margin-top:8px}
+.hero p{margin:10px 0 0;font-size:10px;letter-spacing:2.5px;font-weight:700;opacity:.7}
+.pill{display:inline-block;background:linear-gradient(90deg,#eab308,#f59e0b);color:#1c1917;padding:7px 16px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;margin-top:14px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;background:white;padding:6px;border-radius:20px;box-shadow:0 4px 15px rgba(0,0,0,.06);position:sticky;top:10px;z-index:10;border:1px solid #f5efe6}
+.tab{flex:1;padding:11px 2px;border:0;border-radius:14px;background:transparent;font-weight:800;cursor:pointer;font-size:12px;color:#78716c}
+.tab.active{background:#1c1917;color:white}
+.card{background:white;border-radius:24px;padding:18px;margin-bottom:12px;box-shadow:0 4px 18px rgba(0,0,0,.05);border:1px solid #f5efe6}
+h3{margin:0 0 6px;font-size:17px;font-weight:900;letter-spacing:-.3px}
+.aesthetic-text{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:19px;color:#a16207}
+.light-text{font-weight:400;font-size:13px;color:#78716c}
+.bold-text{font-weight:800;font-size:14px}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1.5px solid #e7e5e4;border-radius:14px;font-size:14px;background:#faf7f2;outline:none}
 textarea{min-height:90px}
-.btn{width:100%;padding:14px;border:0;border-radius:14px;background:#1e1b4b;color:white;font-weight:800;cursor:pointer;margin-top:6px;font-size:15px}
-.btn-pink{background:linear-gradient(90deg,#ec4899,#f97316)}
-.btn-green{background:linear-gradient(90deg,#10b981,#059669)}
-.btn-orange{background:linear-gradient(90deg,#f59e0b,#f97316)}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:#1c1917;color:white;font-weight:800;cursor:pointer;margin-top:6px;font-size:14px}
+.btn-gold{background:linear-gradient(90deg,#eab308,#f59e0b);color:#1c1917}
+.btn-teal{background:#0f766e}
+.btn-orange{background:#ea580c}
+.btn-red{background:#dc2626}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.stat{border-radius:20px;padding:14px;text-align:center;color:white}
-.stat span{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.stat b{font-size:22px;display:block;margin-top:4px;font-weight:800}
-.bar{background:#f3e8ff;height:10px;border-radius:20px;overflow:hidden;margin:10px 0}
+.stat{border-radius:20px;padding:15px;text-align:center;color:white}
+.stat span{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.stat b{font-size:23px;display:block;margin-top:4px;font-weight:900}
+.bar{background:#f5efe6;height:11px;border-radius:20px;overflow:hidden;margin:10px 0}
 .fill{height:100%;transition:.6s;border-radius:20px}
-.list div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f5f3ff;font-size:13px}
-.tag{font-size:11px;background:#f3e8ff;padding:3px 9px;border-radius:20px;color:#7c3aed;font-weight:700}
-.ex{background:#fdfaff;padding:11px;border-radius:14px;font-size:13px;margin:6px 0;cursor:pointer;border:1.5px solid #f3e8ff}
+.list div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #faf7f2;font-size:13px}
+.tag{font-size:11px;background:#faf7f2;padding:3px 9px;border-radius:20px;font-weight:700}
+.ex{background:#faf7f2;padding:12px;border-radius:14px;font-size:13px;margin:6px 0;cursor:pointer;border:1px solid #f5efe6}
 .hidden{display:none}
-.insight{background:linear-gradient(135deg,#fef9c3,#fef3c7);border:1px solid #fde68a}
-.game-card{background:linear-gradient(135deg,#fdf4ff,#e0e7ff);border:2px dashed #a855f7}
+.insight{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fde68a}
+.game-card{background:linear-gradient(135deg,#fffbeb,#faf7f2);border:2px dashed #eab308}
 .choice{display:flex;gap:8px}
 .choice button{flex:1}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="hero"><h1>MoneyWise ✨</h1><div class="aesthetic">your money, but make it beautiful</div><p>TRACK • PROTECT • PLAN • PLAY</p><span class="pill">MADE BY JAHANVI 💜</span></div>
+<div class="hero"><h1>MoneyWise</h1><div class="aesthetic">smart • safe • beautiful</div><p>TRACK — PROTECT — PLAN — PLAY</p><span class="pill">⭐ BY JAHANVI ⭐</span></div>
 
 <div class="tabs">
 <button class="tab active" onclick="show('p1',this)">💰 Tracker</button>
@@ -57,66 +59,65 @@ textarea{min-height:90px}
 
 <div id="p1">
 <div class="grid">
-<div class="stat" style="background:linear-gradient(135deg,#34d399,#10b981)"><span>Income</span><b id="rec">₹0</b></div>
-<div class="stat" style="background:linear-gradient(135deg,#fb7185,#e11d48)"><span>Spent</span><b id="sp">₹0</b></div>
-<div class="stat" style="background:linear-gradient(135deg,#a78bfa,#7c3aed)"><span>Balance</span><b id="bal">₹0</b></div>
+<div class="stat" style="background:linear-gradient(135deg,#059669,#10b981)"><span>Income</span><b id="rec">₹0</b></div>
+<div class="stat" style="background:linear-gradient(135deg,#dc2626,#ef4444)"><span>Spent</span><b id="sp">₹0</b></div>
+<div class="stat" style="background:linear-gradient(135deg,#1c1917,#44403c)"><span>Balance</span><b id="bal">₹0</b></div>
 </div>
-<div class="card"><div style="display:flex;justify-content:space-between"><h3>Monthly Budget</h3><b>₹5000</b></div><div class="aesthetic-text">spend smart, save smarter</div><p class="light-text">Spent <span class="bold-text" id="sp2">₹0</span> • Remaining <span class="bold-text" id="rem">₹5000</span></p><div class="bar"><div class="fill" id="fill2" style="background:linear-gradient(90deg,#a855f7,#ec4899);width:0%"></div></div><p id="budgetMsg" class="bold-text" style="margin:0;font-size:13px"></p></div>
-<div class="card"><div style="display:flex;justify-content:space-between"><h3>Emergency Fund</h3><b>₹5000</b></div><div class="aesthetic-text">future you says thank you</div><p class="light-text">Saved <span class="bold-text" id="savedText">₹0</span></p><div class="bar"><div class="fill" id="fill" style="background:linear-gradient(90deg,#38bdf8,#6366f1);width:0%"></div></div><p id="goalMsg" class="bold-text" style="margin:0;font-size:13px"></p></div>
-<div class="card"><h3>Add Transaction</h3><div class="aesthetic-text" style="font-size:15px">every rupee counts</div>
-<select id="type"><option value="in">Income — Money Received</option><option value="out">Expense — Money Spent</option></select>
-<select id="cat"><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills & Recharge</option><option>EMI / Loan</option><option>Other</option></select>
-<input id="desc" placeholder="Description — Example: Salary / Grocery"><input id="amt" type="number" placeholder="Amount ₹">
-<button class="btn" onclick="add()">ADD TRANSACTION →</button></div>
-<div class="card insight"><h3>Financial Insight</h3><div class="aesthetic-text" style="font-size:15px;color:#92400e">a little advice for you</div><p id="coach" style="font-size:14px;line-height:1.6;margin:6px 0 0;font-weight:600"></p></div>
-<div class="card"><h3>Category Breakdown</h3><div id="cats"></div></div>
-<div class="card"><h3>Recent Transactions</h3><div class="list" id="list"></div></div>
+
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>🎯 Monthly Budget</h3><span class="badge">₹5000 GOAL</span></div><div class="aesthetic-text">spend smart, save smarter</div><p class="light-text">Spent <span class="bold-text" id="sp2">₹0</span> • Remaining <span class="bold-text" id="rem">₹5000</span></p><div class="bar"><div class="fill" id="fill2" style="background:#eab308;width:0%"></div></div><p id="budgetMsg" class="bold-text" style="margin:0;font-size:13px"></p></div>
+
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>🛡️ Emergency Fund</h3><span class="badge">₹5000 GOAL</span></div><div class="aesthetic-text">future you says thank you</div><p class="light-text">Saved <span class="bold-text" id="savedText">₹0</span></p><div class="bar"><div class="fill" id="fill" style="background:#0f766e;width:0%"></div></div><p id="goalMsg" class="bold-text" style="margin:0;font-size:13px"></p></div>
+
+<div class="card"><h3>➕ Add Transaction</h3><div class="aesthetic-text" style="font-size:16px">every rupee counts</div>
+<select id="type"><option value="in">💸 Income — Money Received</option><option value="out">🛍️ Expense — Money Spent</option></select>
+<select id="cat"><option>🍔 Food</option><option>🚌 Travel</option><option>🛍️ Shopping</option><option>🧾 Bills & Recharge</option><option>🏦 EMI / Loan</option><option>✨ Other</option></select>
+<input id="desc" placeholder="What was it? Example: Salary / Momos"><input id="amt" type="number" placeholder="Amount ₹">
+<button class="btn btn-gold" onclick="add()">ADD TRANSACTION 🚀</button></div>
+
+<div class="card insight"><h3>💡 Bestie Says</h3><div class="aesthetic-text" style="font-size:16px;color:#92400e">a little advice for you</div><p id="coach" style="font-size:14px;line-height:1.7;margin:8px 0 0;font-weight:600"></p></div>
+
+<div class="card"><h3>📊 Where Did It Go?</h3><div id="cats" style="margin-top:8px"></div></div>
+<div class="card"><h3>🧾 Recent Transactions</h3><div class="list" id="list"></div></div>
 </div>
 
 <div id="p2" class="hidden">
-<div class="card"><h3>Is This Message a Scam?</h3><div class="aesthetic-text" style="font-size:15px">stay safe, stay smart</div>
-<textarea id="msg" placeholder="Paste your message here..."></textarea>
-<button class="btn btn-pink" onclick="checkScam()">CHECK NOW →</button></div>
+<div class="card" style="background:#fff1f2;border:1px solid #fecdd3"><h3>🕵️ Is This Message a Scam?</h3><div class="aesthetic-text" style="font-size:16px;color:#991b1b">stay safe, stay smart</div>
+<textarea id="msg" placeholder="Paste message here... Example: You won ₹50000, send OTP"></textarea>
+<button class="btn btn-red" onclick="checkScam()">CHECK NOW 🔍</button></div>
 <div class="card" id="result" style="display:none"><h3 id="verdict"></h3><p>Risk Score: <b id="score"></b></p><div class="bar"><div class="fill" id="fillScam"></div></div><p id="reasons" style="font-size:14px;line-height:1.6"></p><p id="advice" style="font-weight:800"></p></div>
-<div class="card"><h3>Try Examples</h3>
-<div class="ex" onclick="fillEx(this)">Congratulations! You have won ₹50,000 lottery. Send OTP to claim. http://bit.ly/claim-now</div>
-<div class="ex" onclick="fillEx(this)">Your account will be blocked today. Update KYC urgently by clicking link.</div>
-<div class="ex" onclick="fillEx(this)">Dear customer, your UPI payment of ₹500 to Grocery Store was successful.</div></div>
+<div class="card"><h3>👇 Tap To Test</h3>
+<div class="ex" onclick="fillEx(this)">🎉 Congratulations! You won ₹50,000 lottery. Send OTP to claim. http://bit.ly/claim-now</div>
+<div class="ex" onclick="fillEx(this)">⚠️ Your account will be blocked today. Update KYC urgently by clicking link.</div>
+<div class="ex" onclick="fillEx(this)">✅ Your UPI payment of ₹500 to Grocery Store was successful.</div></div>
 </div>
 
 <div id="p3" class="hidden">
-<div class="card"><h3>Salary Splitter</h3><div class="aesthetic-text">the 50 • 30 • 20 rule</div>
-<input id="salary" type="number" placeholder="Enter monthly salary — Example: 10000">
-<button class="btn" onclick="split()">SPLIT MY SALARY →</button><p class="light-text"><b>50%</b> Needs • <b>30%</b> Wants • <b>20%</b> Savings</p></div>
+<div class="card"><h3>💼 Salary Splitter</h3><div class="aesthetic-text">the 50 • 30 • 20 rule</div><p class="light-text">The smart way to plan your salary</p>
+<input id="salary" type="number" placeholder="Salary? Example: 10000">
+<button class="btn btn-gold" onclick="split()">SPLIT MY SALARY ✨</button><p class="light-text"><b>50%</b> Needs • <b>30%</b> Wants • <b>20%</b> Savings</p></div>
 <div class="card" id="salResult" style="display:none"><div class="grid">
-<div class="stat" style="background:linear-gradient(135deg,#60a5fa,#2563eb)"><span>Needs 50%</span><b id="needs">₹0</b></div>
-<div class="stat" style="background:linear-gradient(135deg,#fbbf24,#f97316)"><span>Wants 30%</span><b id="wants">₹0</b></div>
-<div class="stat" style="background:linear-gradient(135deg,#34d399,#059669)"><span>Savings 20%</span><b id="sav">₹0</b></div>
+<div class="stat" style="background:#2563eb"><span>Needs 50%</span><b id="needs">₹0</b></div>
+<div class="stat" style="background:#ea580c"><span>Wants 30%</span><b id="wants">₹0</b></div>
+<div class="stat" style="background:#059669"><span>Savings 20%</span><b id="sav">₹0</b></div>
 </div><p id="tip" style="font-size:13px;font-weight:600"></p></div>
-<div class="card"><h3>Track Salary Spending</h3>
+<div class="card"><h3>➕ Salary Spending</h3>
 <select id="scat"><option>Needs</option><option>Wants</option><option>Savings</option></select>
 <input id="sdesc" placeholder="Example: Grocery / Movie"><input id="samt" type="number" placeholder="Amount ₹">
 <button class="btn" onclick="addSal()">ADD EXPENSE →</button><p id="spentInfo" class="bold-text"></p><div class="list" id="slist"></div></div>
 </div>
 
-<!-- GAME -->
 <div id="p4" class="hidden">
-<div class="card game-card" style="text-align:center"><h3 style="font-size:22px">🎮 Save or Spend?</h3><div class="aesthetic-text">can you be a money pro?</div>
-<p class="light-text">Choose wisely! Right choice = +100 coins 🪙</p>
-<div style="display:flex;gap:10px;justify-content:center;margin:10px 0"><div style="background:white;border-radius:16px;padding:12px;flex:1"><div style="font-size:11px;color:#6b7280;font-weight:700">🪙 COINS</div><b id="coins" style="font-size:24px">0</b></div><div style="background:white;border-radius:16px;padding:12px;flex:1"><div style="font-size:11px;color:#6b7280;font-weight:700">🔥 STREAK</div><b id="streak" style="font-size:24px">0</b></div><div style="background:white;border-radius:16px;padding:12px;flex:1"><div style="font-size:11px;color:#6b7280;font-weight:700">🏆 BEST</div><b id="best" style="font-size:24px">0</b></div></div>
+<div class="card game-card" style="text-align:center"><h3 style="font-size:24px">🎮 Save or Spend?</h3><div class="aesthetic-text">can you be a money pro?</div><p class="light-text">Right = +100 coins</p>
+<div style="display:flex;gap:10px;margin:12px 0"><div style="background:white;border-radius:16px;padding:12px;flex:1;border:1px solid #f5efe6"><div style="font-size:10px;font-weight:800;color:#78716c">🪙 COINS</div><b id="coins" style="font-size:26px">0</b></div><div style="background:white;border-radius:16px;padding:12px;flex:1;border:1px solid #f5efe6"><div style="font-size:10px;font-weight:800;color:#78716c">🔥 STREAK</div><b id="streak" style="font-size:26px">0</b></div><div style="background:white;border-radius:16px;padding:12px;flex:1;border:1px solid #f5efe6"><div style="font-size:10px;font-weight:800;color:#78716c">🏆 BEST</div><b id="best" style="font-size:26px">0</b></div></div></div>
+<div class="card" style="text-align:center"><div id="qEmoji" style="font-size:52px">🍔</div><h3 id="qText" style="font-size:18px;margin:10px 0">Friend says: Let's eat Momos for ₹150!</h3><p id="qSub" class="light-text">What will you do?</p>
+<div class="choice"><button class="btn btn-teal" onclick="answer('save')">💰 SAVE</button><button class="btn btn-orange" onclick="answer('spend')">🛍️ SPEND</button></div>
+<p id="gameMsg" style="font-weight:800;margin:12px 0 0;min-height:24px"></p><button class="btn btn-gold" onclick="nextQ()" id="nextBtn" style="display:none">Next Question →</button></div>
+<div class="card"><h3>🏆 Ranks</h3><p style="font-size:14px;line-height:1.9;margin:0">🌱 <b>0-300:</b> Beginner Saver<br>🌟 <b>400-700:</b> Smart Saver<br>👑 <b>800+:</b> Money Queen / King<br>💎 <b>1200+:</b> Ultimate Money Pro</p></div>
 </div>
 
-<div class="card" style="text-align:center"><div id="qEmoji" style="font-size:48px">🍔</div><h3 id="qText" style="font-size:18px;margin:10px 0">Your friend says: Let's eat Momos for ₹150!</h3><p id="qSub" class="light-text">What will you do?</p>
-<div class="choice"><button class="btn btn-green" onclick="answer('save')">💰 SAVE</button><button class="btn btn-orange" onclick="answer('spend')">🛍️ SPEND</button></div>
-<p id="gameMsg" style="font-weight:800;margin:12px 0 0;min-height:24px"></p>
-<button class="btn" onclick="nextQ()" id="nextBtn" style="display:none">Next Question →</button></div>
-
-<div class="card"><h3>🏆 Ranks</h3><p style="font-size:14px;line-height:1.8;margin:0">🌱 <b>0-300 coins:</b> Beginner Saver<br>🌟 <b>400-700:</b> Smart Saver<br>👑 <b>800+:</b> Money Queen / King<br>💎 <b>1200+:</b> Ultimate Money Pro</p></div>
-<div class="card"><h3>How to Play?</h3><p style="font-size:14px;line-height:1.6;margin:0">1. Read the situation<br>2. Choose SAVE if it is a Want, not a Need<br>3. Choose SPEND if it is really important<br>4. Build your streak and become Money Pro!</p></div>
-</div>
-
-<p style="text-align:center;color:#8b5cf6;font-size:12px;font-weight:700;letter-spacing:1px">MADE WITH 💜 BY JAHANVI</p>
-<p style="text-align:center;font-family:'Playfair Display',serif;font-style:italic;color:#a855f7;margin:0">money can be beautiful too</p>
+<p style="text-align:center;color:#78716c;font-size:11px;font-weight:700;letter-spacing:1.5px;margin:16px 0 4px">MONEYWISE • BY JAHANVI</p>
+<p style="text-align:center;font-family:'Playfair Display',serif;font-style:italic;color:#a16207;font-size:16px;margin:0">“Small savings today, become big freedom tomorrow.”</p>
+<p style="text-align:center;color:#a8a29e;font-size:11px;margin:6px 0 0;letter-spacing:1px">Learn • Save • Protect • Grow</p>
 </div>
 
 <script>
@@ -124,18 +125,18 @@ function show(id,btn){ ['p1','p2','p3','p4'].forEach(x=>document.getElementById(
 let data=JSON.parse(localStorage.getItem('mw_final')||'[]');
 function render(){
   let r=0,s=0,h='',cats={};
-  data.slice().reverse().forEach(e=>{ if(e.t=='in') r+=e.a; else {s+=e.a; cats[e.c]=(cats[e.c]||0)+e.a;} h+=`<div><span>${e.d} <span class="tag">${e.c}</span></span><b style="color:${e.t=='in'?'#059669':'#e11d48'}">${e.t=='in'?'+':'-'}₹${e.a}</b></div>`; });
+  data.slice().reverse().forEach(e=>{ if(e.t=='in') r+=e.a; else {s+=e.a; cats[e.c]=(cats[e.c]||0)+e.a;} h+=`<div><span>${e.d} <span class="tag">${e.c}</span></span><b style="color:${e.t=='in'?'#059669':'#dc2626'}">${e.t=='in'?'+':'-'}₹${e.a}</b></div>`; });
   let bal=r-s;
   document.getElementById('rec').innerText='₹'+r; document.getElementById('sp').innerText='₹'+s; document.getElementById('sp2').innerText='₹'+s; document.getElementById('bal').innerText='₹'+bal;
   document.getElementById('rem').innerText='₹'+(5000-s);
-  document.getElementById('list').innerHTML=data.length?h:'<p class="light-text">No transactions yet.</p>';
+  document.getElementById('list').innerHTML=data.length?h:'<p class="light-text">No transactions yet. Add your first one!</p>';
   document.getElementById('fill2').style.width=Math.max(0,Math.min(100,s/5000*100))+'%';
-  document.getElementById('budgetMsg').innerText=s>5000?'Budget exceeded. Review expenses.':s>4000?'You have used over 80% of budget.':'You are within budget. Great job!';
+  document.getElementById('budgetMsg').innerText=s>5000?'Budget exceeded! Review expenses.':s>4000?'You have used over 80% of budget.':'You are within budget. Great job!';
   document.getElementById('fill').style.width=Math.max(0,Math.min(100,bal/5000*100))+'%';
   document.getElementById('savedText').innerText='₹'+Math.max(0,bal);
-  document.getElementById('goalMsg').innerText=bal>=5000?'Goal achieved!':bal>=2500?'More than 50% ready.':'Keep building steadily.';
-  document.getElementById('coach').innerText=bal<0?'Expenses exceed income. Reduce spending.':s>r*0.8&&r>0?'Spending ratio is high. Reduce wants.':bal>=2500?'Excellent saving discipline.':'Try to save at least 20% every month.';
-  let ch=''; for(let k in cats) ch+=`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f5f3ff"><span>${k}</span><b>₹${cats[k]}</b></div>`;
+  document.getElementById('goalMsg').innerText=bal>=5000?'Goal achieved! You are a pro!':bal>=2500?'More than 50% ready. Almost there!':'Keep building steadily.';
+  document.getElementById('coach').innerText=bal<0?'Expenses exceed income. Reduce spending.':s>r*0.8&&r>0?'Spending ratio is high. Reduce wants.':bal>=2500?'Excellent saving discipline!':'Try to save at least 20% every month.';
+  let ch=''; for(let k in cats) ch+=`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #faf7f2"><span>${k}</span><b>₹${cats[k]}</b></div>`;
   document.getElementById('cats').innerHTML=ch||'<p class="light-text">No expenses yet.</p>';
 }
 function add(){ let t=document.getElementById('type').value,c=document.getElementById('cat').value,d=document.getElementById('desc').value,a=parseInt(document.getElementById('amt').value); if(!d||!a) return alert('Please enter description and amount.'); data.push({t,c,d,a}); localStorage.setItem('mw_final',JSON.stringify(data)); document.getElementById('desc').value=''; document.getElementById('amt').value=''; render(); }
@@ -178,26 +179,25 @@ function renderSal(){
 }
 if(salary){ document.getElementById('salary').value=salary; split(); }
 renderSal();
-// GAME
 let questions=[
-  {e:'🍔',q:"Friend says: Let's eat Momos for ₹150!",s:"You already ate lunch at home.",a:'save',why:'You already ate! This is a Want, not a Need.'},
-  {e:'📱',q:"New phone cover for ₹499, your old one is fine.",s:"Old cover still works perfectly.",a:'save',why:'Old one works! Save ₹499 for something important.'},
-  {e:'📚',q:"School notebook finished, need a new one for ₹80.",s:"You need it for class tomorrow.",a:'spend',why:'This is a real Need! You need it for study.'},
-  {e:'👟',q:"Trending sneakers for ₹2,999 on sale!",s:"You already have 2 pairs.",a:'save',why:'Sale is a trap! You already have shoes.'},
-  {e:'💡',q:"Electricity bill of ₹842 is due today.",s:"If you don't pay, light will go.",a:'spend',why:'Bills are Needs! Must pay on time.'},
-  {e:'🎬',q:"Movie + Popcorn with friends for ₹500.",s:"You went to movie last week too.",a:'save',why:'Fun is good, but not every week! Save this time.'},
-  {e:'🎁',q:"Mum's birthday gift for ₹300.",s:"You want to make her happy.",a:'spend',why:'Love matters! Small thoughtful gift is worth it.'},
-  {e:'🧋',q:"Daily Bubble Tea for ₹180, 5th time this week.",s:"You already had 4 this week!",a:'save',why:'Daily treats add up to ₹5,400/month! Save it!'},
-  {e:'🏥',q:"You are feeling sick, medicine costs ₹250.",s:"Health comes first.",a:'spend',why:'Health is always a Need! Never skip medicine.'},
-  {e:'💸',q:"Someone messages: Send ₹500, you will get ₹5000 back!",s:"Sounds too good to be true.",a:'save',why:'This is a SCAM! Never send money to strangers.'},
+  {e:'🍔',q:"Friend says: Let's eat Momos for ₹150!",s:"You already ate lunch at home.",a:'save',why:'You already ate! This is a Want.'},
+  {e:'📱',q:"New phone cover for ₹499, old one is fine.",s:"Old cover still works.",a:'save',why:'Old one works! Save ₹499.'},
+  {e:'📚',q:"School notebook finished, need new one for ₹80.",s:"You need it for class tomorrow.",a:'spend',why:'This is a real Need!'},
+  {e:'👟',q:"Trending sneakers for ₹2,999 on sale!",s:"You already have 2 pairs.",a:'save',why:'Sale is a trap!'},
+  {e:'💡',q:"Electricity bill of ₹842 is due today.",s:"If you don't pay, light will go.",a:'spend',why:'Bills are Needs!'},
+  {e:'🎬',q:"Movie + Popcorn for ₹500.",s:"You went last week too.",a:'save',why:'Not every week!'},
+  {e:'🎁',q:"Mum's birthday gift for ₹300.",s:"You want to make her happy.",a:'spend',why:'Love matters!'},
+  {e:'🧋',q:"Daily Bubble Tea ₹180, 5th time this week.",s:"You already had 4!",a:'save',why:'Daily treats add up fast!'},
+  {e:'🏥',q:"Feeling sick, medicine costs ₹250.",s:"Health comes first.",a:'spend',why:'Health is always a Need!'},
+  {e:'💸',q:"Send ₹500, get ₹5000 back!",s:"Sounds too good to be true.",a:'save',why:'This is a SCAM!'},
 ];
 let qi=0, coins=parseInt(localStorage.getItem('game_coins')||'0'), streak=0, best=parseInt(localStorage.getItem('game_best')||'0');
 function updateGame(){ document.getElementById('coins').innerText=coins; document.getElementById('streak').innerText=streak; document.getElementById('best').innerText=Math.max(best,coins); }
 function loadQ(){ let q=questions[qi%questions.length]; document.getElementById('qEmoji').innerText=q.e; document.getElementById('qText').innerText=q.q; document.getElementById('qSub').innerText=q.s; document.getElementById('gameMsg').innerText=''; document.getElementById('nextBtn').style.display='none'; }
 function answer(choice){
   let q=questions[qi%questions.length];
-  if(choice===q.a){ coins+=100; streak++; best=Math.max(best,coins); document.getElementById('gameMsg').innerText='✅ Correct! +100 coins! '+q.why; document.getElementById('gameMsg').style.color='#059669'; }
-  else { coins=Math.max(0,coins-50); streak=0; document.getElementById('gameMsg').innerText='❌ Oops! -50 coins. '+q.why; document.getElementById('gameMsg').style.color='#dc2626'; }
+  if(choice===q.a){ coins+=100; streak++; best=Math.max(best,coins); document.getElementById('gameMsg').innerText='Correct! +100 coins! '+q.why; document.getElementById('gameMsg').style.color='#059669'; }
+  else { coins=Math.max(0,coins-50); streak=0; document.getElementById('gameMsg').innerText='Oops! -50 coins. '+q.why; document.getElementById('gameMsg').style.color='#dc2626'; }
   localStorage.setItem('game_coins',coins); localStorage.setItem('game_best',best);
   updateGame(); document.getElementById('nextBtn').style.display='block';
 }
